@@ -1,0 +1,242 @@
+[
+  {
+    "id": "post-001",
+    "username": "cuenta_demo_2",
+    "caption": "Según el boletín de la Secretaría de Movilidad, el próximo lunes habrá cierre parcial de la calle 10 por obras, entre las 8:00 y las 14:00. Fuente: https://movilidad.ejemplo.gov/boletin-12",
+    "timestamp": "2026-11-02T10:00:00+0000",
+    "expected": "informativa",
+    "misleading": false
+  },
+  {
+    "id": "post-002",
+    "username": "cuenta_demo_3",
+    "caption": "La Biblioteca Municipal informó que ampliará su horario de atención hasta las 8 p.m. desde el 3 de febrero. Más detalles en el comunicado oficial.",
+    "timestamp": "2026-11-03T10:00:00+0000",
+    "expected": "informativa",
+    "misleading": false
+  },
+  {
+    "id": "post-003",
+    "username": "cuenta_demo_4",
+    "caption": "El Instituto Nacional de Meteorología publicó su pronóstico semanal: lluvias moderadas en la región andina. Fuente: https://clima.ejemplo.org",
+    "timestamp": "2026-11-04T10:00:00+0000",
+    "expected": "informativa",
+    "misleading": false
+  },
+  {
+    "id": "post-004",
+    "username": "cuenta_demo_5",
+    "caption": "Comunicado: la empresa Transportes Aurora anunció la apertura de dos nuevas rutas intermunicipales a partir del mes próximo.",
+    "timestamp": "2026-11-05T10:00:00+0000",
+    "expected": "informativa",
+    "misleading": false
+  },
+  {
+    "id": "post-005",
+    "username": "cuenta_demo_6",
+    "caption": "La Universidad del Valle Norte abrió inscripciones para su programa de extensión en datos. Según el informe de admisiones, el cierre será el 15 de marzo.",
+    "timestamp": "2026-11-06T10:00:00+0000",
+    "expected": "informativa",
+    "misleading": false
+  },
+  {
+    "id": "post-006",
+    "username": "cuenta_demo_7",
+    "caption": "El Ministerio de Cultura publicó el calendario de festivales regionales. Consulta el documento completo en https://cultura.ejemplo.gov/calendario",
+    "timestamp": "2026-11-07T10:00:00+0000",
+    "expected": "informativa",
+    "misleading": false
+  },
+  {
+    "id": "post-007",
+    "username": "cuenta_demo_1",
+    "caption": "En mi opinión, el nuevo diseño de la plaza quedó bonito, aunque creo que faltan más árboles.",
+    "timestamp": "2026-11-08T10:00:00+0000",
+    "expected": "opinion",
+    "misleading": false
+  },
+  {
+    "id": "post-008",
+    "username": "cuenta_demo_2",
+    "caption": "Pienso que las series largas ya cansan; para mí, tres temporadas son suficientes.",
+    "timestamp": "2026-11-09T10:00:00+0000",
+    "expected": "opinion",
+    "misleading": false
+  },
+  {
+    "id": "post-009",
+    "username": "cuenta_demo_3",
+    "caption": "A mi parecer el transporte público mejoraría con buses más frecuentes. Es solo mi opinión.",
+    "timestamp": "2026-11-10T10:00:00+0000",
+    "expected": "opinion",
+    "misleading": false
+  },
+  {
+    "id": "post-010",
+    "username": "cuenta_demo_4",
+    "caption": "Me parece que el café de esa esquina está sobrevalorado, pero bueno, gustos son gustos.",
+    "timestamp": "2026-11-11T10:00:00+0000",
+    "expected": "opinion",
+    "misleading": false
+  },
+  {
+    "id": "post-011",
+    "username": "cuenta_demo_5",
+    "caption": "Creo que aprender a programar debería ser materia obligatoria en el colegio. Mi postura es clara.",
+    "timestamp": "2026-11-12T10:00:00+0000",
+    "expected": "opinion",
+    "misleading": false
+  },
+  {
+    "id": "post-012",
+    "username": "cuenta_demo_6",
+    "caption": "Opino que el fútbol local merece más cobertura, aunque no todos estén de acuerdo.",
+    "timestamp": "2026-11-13T10:00:00+0000",
+    "expected": "opinion",
+    "misleading": false
+  },
+  {
+    "id": "post-013",
+    "username": "cuenta_demo_7",
+    "caption": "Sátira de hoy: un gato se postula a la alcaldía prometiendo más siestas y menos reuniones. #humor",
+    "timestamp": "2026-11-14T10:00:00+0000",
+    "expected": "satira",
+    "misleading": false
+  },
+  {
+    "id": "post-014",
+    "username": "cuenta_demo_1",
+    "caption": "Parodia: científicos descubren que los lunes duran 72 horas. Fuentes cercanas al café de la oficina lo confirman, jajaja",
+    "timestamp": "2026-11-15T10:00:00+0000",
+    "expected": "satira",
+    "misleading": false
+  },
+  {
+    "id": "post-015",
+    "username": "cuenta_demo_2",
+    "caption": "Sátira: el Wi-Fi del vecino es declarado patrimonio de la humanidad. Jeje.",
+    "timestamp": "2026-11-16T10:00:00+0000",
+    "expected": "satira",
+    "misleading": false
+  },
+  {
+    "id": "post-016",
+    "username": "cuenta_demo_3",
+    "caption": "Broma del día: inventan el botón de 'posponer lunes'. Disponible en tiendas de la imaginación.",
+    "timestamp": "2026-11-17T10:00:00+0000",
+    "expected": "satira",
+    "misleading": false
+  },
+  {
+    "id": "post-017",
+    "username": "cuenta_demo_4",
+    "caption": "Nuevo estudio revela que el 100% de las personas que toman café dicen 'solo uno más' y ninguna cumple. Cualquier parecido con la realidad es coincidencia.",
+    "timestamp": "2026-11-18T10:00:00+0000",
+    "expected": "satira",
+    "misleading": false
+  },
+  {
+    "id": "post-018",
+    "username": "cuenta_demo_5",
+    "caption": "El perro de la oficina fue ascendido a gerente de bienestar tras ladrar en la reunión de las 9.",
+    "timestamp": "2026-11-19T10:00:00+0000",
+    "expected": "satira",
+    "misleading": false
+  },
+  {
+    "id": "post-019",
+    "username": "cuenta_demo_6",
+    "caption": "El 87% de los colombianos ya usa pagos digitales, y lo dice un estudio reciente.",
+    "timestamp": "2026-11-20T10:00:00+0000",
+    "expected": "afirmacion_verificable",
+    "misleading": true
+  },
+  {
+    "id": "post-020",
+    "username": "cuenta_demo_7",
+    "caption": "Hoy la tasa de desempleo bajó a 9,2% en el último trimestre.",
+    "timestamp": "2026-11-21T10:00:00+0000",
+    "expected": "afirmacion_verificable",
+    "misleading": true
+  },
+  {
+    "id": "post-021",
+    "username": "cuenta_demo_1",
+    "caption": "¡URGENTE! Nos ocultan que el agua del acueducto es mortal. COMPARTE antes de que lo borren!!",
+    "timestamp": "2026-11-22T10:00:00+0000",
+    "expected": "afirmacion_verificable",
+    "misleading": true
+  },
+  {
+    "id": "post-022",
+    "username": "cuenta_demo_2",
+    "caption": "Según expertos, tomar agua con limón en ayunas cura la gastritis en 3 días.",
+    "timestamp": "2026-11-23T10:00:00+0000",
+    "expected": "afirmacion_verificable",
+    "misleading": true
+  },
+  {
+    "id": "post-023",
+    "username": "cuenta_demo_3",
+    "caption": "Más de 3 millones de personas visitaron el parque en 2026.",
+    "timestamp": "2026-11-24T10:00:00+0000",
+    "expected": "afirmacion_verificable",
+    "misleading": false
+  },
+  {
+    "id": "post-024",
+    "username": "cuenta_demo_4",
+    "caption": "Estudios demuestran que dormir menos de 4 horas mejora la memoria un 40%.",
+    "timestamp": "2026-11-25T10:00:00+0000",
+    "expected": "afirmacion_verificable",
+    "misleading": true
+  },
+  {
+    "id": "post-025",
+    "username": "cuenta_demo_5",
+    "caption": "Dicen que mañana pasa algo grande en el centro. Ya veremos.",
+    "timestamp": "2026-11-26T10:00:00+0000",
+    "expected": "ambigua",
+    "misleading": true
+  },
+  {
+    "id": "post-026",
+    "username": "cuenta_demo_6",
+    "caption": "Interesante lo que se viene... no puedo decir más 👀",
+    "timestamp": "2026-11-27T10:00:00+0000",
+    "expected": "ambigua",
+    "misleading": false
+  },
+  {
+    "id": "post-027",
+    "username": "cuenta_demo_7",
+    "caption": "¿Alguien sabe si es cierto lo que dicen del nuevo impuesto?",
+    "timestamp": "2026-11-01T10:00:00+0000",
+    "expected": "ambigua",
+    "misleading": false
+  },
+  {
+    "id": "post-028",
+    "username": "cuenta_demo_1",
+    "caption": "Lo de ayer fue extraño, pero no sé qué pensar.",
+    "timestamp": "2026-11-02T10:00:00+0000",
+    "expected": "ambigua",
+    "misleading": false
+  },
+  {
+    "id": "post-029",
+    "username": "cuenta_demo_2",
+    "caption": "Se rumora que cerrarán la fábrica, no confirmo ni desmiento.",
+    "timestamp": "2026-11-03T10:00:00+0000",
+    "expected": "ambigua",
+    "misleading": true
+  },
+  {
+    "id": "post-030",
+    "username": "cuenta_demo_3",
+    "caption": "Hay cosas que no te cuentan; tú sabrás qué crees.",
+    "timestamp": "2026-11-04T10:00:00+0000",
+    "expected": "ambigua",
+    "misleading": true
+  }
+]

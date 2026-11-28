@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>ODSC · Mesa de clasificación</title>
+<link rel="preload" href="/static/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 4.6 3.4 8.6 8 10 4.6-1.4 8-5.4 8-10v-6l-8-3Z"/><path d="M8 10h8M8 13.5h5"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-intake" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-audit" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4M6 12h10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 16-5-5-9 8.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5l-5-5Z"/><path d="M14 3.5v5h5M9.5 13l-1.5 1.5L9.5 16M14.5 13l1.5 1.5-1.5 1.5"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M5 10h14M5 14h10M5 18h7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="m11 11 8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></symbol>
+</svg>
+
+<!-- ============================================================ acceso -->
+<main id="login-view" class="login">
+  <div class="login-col">
+    <div class="login-title">
+      <svg class="icon brand-mark"><use href="#i-mark"/></svg>
+      <h1>Mesa de clasificación</h1>
+    </div>
+    <p class="login-lede">Prioriza qué publicaciones necesitan revisión humana. Detecta señales lingüísticas; no verifica la veracidad de los hechos.</p>
+
+    <form id="login-form" class="login-form" novalidate>
+      <label class="field">
+        <span class="field-label">Usuario</span>
+        <input id="username" name="username" autocomplete="username" maxlength="32" required spellcheck="false" autocapitalize="off">
+      </label>
+      <label class="field">
+        <span class="field-label">Contraseña</span>
+        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+      </label>
+      <p id="login-msg" class="form-msg" role="alert"></p>
+      <button id="login-btn" class="btn btn-primary btn-block" type="submit">
+        <span class="btn-label">Entrar</span>
+      </button>
+    </form>
+
+    <ul class="controls-list" aria-label="Controles de seguridad activos">
+      <li><svg class="icon"><use href="#i-lock"/></svg><span>Bloqueo de la cuenta tras 5 intentos fallidos</span></li>
+      <li><svg class="icon"><use href="#i-key"/></svg><span>Token solo en memoria, expira en 30 minutos</span></li>
+      <li><svg class="icon"><use href="#i-audit"/></svg><span>Cada acción queda en una auditoría encadenada SHA-256</span></li>
+    </ul>
+    <p class="login-foot">ODSC · prototipo de laboratorio con publicaciones ficticias</p>
+  </div>
+</main>
+
+<!-- ============================================================ aplicación -->
+<div id="app-view" class="app" hidden>
+  <nav class="rail" aria-label="Principal">
+    <div class="brand">
+      <svg class="icon brand-mark"><use href="#i-mark"/></svg>
+      <span>ODSC</span>
+    </div>
+
+    <ul class="nav">
+      <li><button class="nav-item" data-view="queue" aria-current="page">
+        <svg class="icon"><use href="#i-queue"/></svg><span>Cola</span><span class="nav-count mono" id="nav-pending"></span>
+      </button></li>
+      <li data-role="write"><button class="nav-item" data-view="intake">
+        <svg class="icon"><use href="#i-intake"/></svg><span>Ingreso</span>
+      </button></li>
+      <li data-role="admin"><button class="nav-item" data-view="audit">
+        <svg class="icon"><use href="#i-audit"/></svg><span>Auditoría</span>
+      </button></li>
+    </ul>
+
+    <dl class="shortcuts" aria-label="Atajos de teclado">
+      <div><dt><kbd>/</kbd></dt><dd>Buscar</dd></div>
+      <div><dt><kbd>J</kbd><kbd>K</kbd></dt><dd>Moverse en la cola</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Cerrar despacho</dd></div>
+      <div data-role="write"><dt><kbd>Ctrl</kbd><kbd>↵</kbd></dt><dd>Confirmar revisión</dd></div>
+      <div data-role="write"><dt><kbd>N</kbd></dt><dd>Nuevo despacho</dd></div>
+      <div><dt><kbd>R</kbd></dt><dd>Actualizar</dd></div>
+    </dl>
+
+    <div class="session">
+      <div class="session-who">
+        <span id="who" class="session-user"></span>
+        <span id="role" class="role-tag"></span>
+      </div>
+      <p class="session-exp">Sesión expira en <span id="expiry" class="mono">--:--</span></p>
+      <button id="logout-btn" class="btn btn-ghost btn-block">
+        <svg class="icon"><use href="#i-logout"/></svg><span class="logout-label">Cerrar sesión</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ---------------------------------------------------- cola -->
+  <section id="view-queue" class="view view-queue" aria-labelledby="queue-title">
+    <div class="queue-main">
+      <header class="view-head">
+        <div class="view-title">
+          <h1 id="queue-title">Cola de despachos</h1>
+          <div class="desk-status" role="group" aria-label="Estado de la mesa">
+            <button class="status-item" data-quick="pending" aria-pressed="false"><span class="status-num mono" id="m-pending">0</span> pendientes</button>
+            <button class="status-item status-flash" data-quick="flash" aria-pressed="false"><span class="status-num mono" id="m-flash">0</span> FLASH</button>
+            <button class="status-item status-human" data-quick="reviewed" aria-pressed="false"><span class="status-num mono" id="m-reviewed">0</span> revisadas</button>
+            <span class="status-item status-static"><span class="status-num mono" id="m-total">0</span> en la mesa</span>
+          </div>
+        </div>
+        <div class="view-actions">
+          <button id="refresh" class="btn btn-ghost" title="Actualizar (R)">
+            <svg class="icon"><use href="#i-refresh"/></svg><span class="sr-only">Actualizar</span>
+          </button>
+          <div class="btn-group" data-role="write">
+            <button id="export-csv" class="btn btn-ghost" title="Exportar CSV"><svg class="icon"><use href="#i-download"/></svg><span>CSV</span></button>
+            <button id="export-json" class="btn btn-ghost" title="Exportar JSON"><svg class="icon"><use href="#i-download"/></svg><span>JSON</span></button>
+          </div>
+          <button id="new-dispatch" class="btn btn-primary" data-role="write" title="Nuevo despacho (N)">
+            <svg class="icon"><use href="#i-plus"/></svg><span class="new-label">Nuevo despacho</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="filters" role="search">
+        <label class="search">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <span class="sr-only">Buscar por texto o identificador</span>
+          <input id="f-search" type="search" placeholder="Buscar texto o identificador" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+        <div class="segmented" role="radiogroup" aria-label="Prioridad">
+          <button role="radio" data-priority="" aria-checked="true">Todas</button>
+          <button role="radio" data-priority="alto" aria-checked="false" class="seg-flash">FLASH</button>
+          <button role="radio" data-priority="medio" aria-checked="false" class="seg-urgent">URGENTE</button>
+          <button role="radio" data-priority="bajo" aria-checked="false" class="seg-routine">RUTINA</button>
+        </div>
+        <label class="select-wrap">
+          <span class="sr-only">Categoría</span>
+          <select id="f-category">
+            <option value="">Todas las categorías</option>
+          </select>
+        </label>
+        <p id="f-count" class="filter-count" aria-live="polite"></p>
+      </div>
+
+      <div class="table-wrap" id="table-wrap">
+        <table class="queue" id="queue-table">
+          <thead>
+            <tr>
+              <th scope="col" class="c-seq"><button class="sort" data-sort="id">#</button></th>
+              <th scope="col" class="c-prio"><button class="sort" data-sort="risk">Prioridad</button></th>
+              <th scope="col" class="c-body">Despacho</th>
+              <th scope="col" class="c-cat"><button class="sort" data-sort="category">Categoría</button></th>
+              <th scope="col" class="c-conf"><button class="sort" data-sort="confidence">Confianza</button></th>
+              <th scope="col" class="c-rev"><button class="sort" data-sort="review">Revisión</button></th>
+              <th scope="col" class="c-time"><button class="sort" data-sort="created">Hora</button></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="queue-empty" class="empty" hidden>
+          <p id="queue-empty-title" class="empty-title"></p>
+          <p id="queue-empty-text" class="empty-text"></p>
+          <button id="queue-empty-action" class="btn btn-ghost" hidden></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- panel de despacho -->
+    <aside id="dispatch" class="dispatch" aria-label="Despacho seleccionado" hidden>
+      <header class="dispatch-head">
+        <p id="d-slug" class="slug mono"></p>
+        <button id="d-close" class="btn btn-ghost btn-icon" title="Cerrar (Esc)">
+          <svg class="icon"><use href="#i-close"/></svg><span class="sr-only">Cerrar despacho</span>
+        </button>
+      </header>
+      <div class="dispatch-body">
+        <p id="d-meta" class="dispatch-meta"></p>
+        <blockquote id="d-text" class="dispatch-text"></blockquote>
+
+        <dl class="facts">
+          <div><dt>Categoría del motor</dt><dd id="d-category"></dd></div>
+          <div><dt>Confianza</dt><dd id="d-confidence" class="mono"></dd></div>
+          <div><dt>Riesgo</dt><dd id="d-risk"></dd></div>
+          <div><dt>Motor</dt><dd id="d-engine"></dd></div>
+          <div><dt>Fuente</dt><dd id="d-source"></dd></div>
+          <div><dt>Autor</dt><dd id="d-author"></dd></div>
+        </dl>
+
+        <section class="dispatch-section">
+          <h2>Indicadores</h2>
+          <ul id="d-indicators" class="chips"></ul>
+        </section>
+
+        <section class="dispatch-section">
+          <h2>Justificación</h2>
+          <div id="d-rationale" class="rationale"></div>
+        </section>
+      </div>
+
+      <footer class="dispatch-foot" id="d-review">
+        <p id="d-review-state" class="review-state"></p>
+        <form id="review-form" class="review-form" data-role="write" novalidate>
+          <div class="review-row">
+            <label class="field">
+              <span class="sr-only">Categoría final</span>
+              <select id="r-category"></select>
+            </label>
+            <button id="r-submit" class="btn btn-human" type="submit" title="Ctrl + Enter"><span class="btn-label">Confirmar categoría</span></button>
+          </div>
+          <label class="field">
+            <span class="sr-only">Nota opcional</span>
+            <input id="r-notes" maxlength="500" placeholder="Nota opcional: por qué se confirma o corrige" autocomplete="off">
+          </label>
+        </form>
+      </footer>
+    </aside>
+  </section>
+
+  <!-- ---------------------------------------------------- ingreso -->
+  <section id="view-intake" class="view view-pad view-intake" aria-labelledby="intake-title" hidden>
+    <header class="view-head">
+      <div class="view-title">
+        <h1 id="intake-title">Nuevo despacho</h1>
+        <p class="view-sub">Cada publicación se clasifica al ingresar y entra a la cola con su prioridad.</p>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Tipo de ingreso">
+      <button role="tab" id="tab-text" aria-controls="panel-text" aria-selected="true"><svg class="icon"><use href="#i-text"/></svg>Texto</button>
+      <button role="tab" id="tab-image" aria-controls="panel-image" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-image"/></svg>Captura</button>
+      <button role="tab" id="tab-batch" aria-controls="panel-batch" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-file"/></svg>Lote JSON</button>
+    </div>
+
+    <div class="intake-grid">
+      <form id="panel-text" role="tabpanel" aria-labelledby="tab-text" class="intake-panel" novalidate>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Identificador</span>
+            <input id="ext-id" class="mono" placeholder="post-100" maxlength="64" pattern="[A-Za-z0-9_\-]{3,64}" required spellcheck="false" autocomplete="off" aria-describedby="ext-id-hint ext-id-err">
+            <span class="field-hint" id="ext-id-hint">3 a 64 caracteres: letras, números, guion o guion bajo</span>
+            <span class="field-error" id="ext-id-err"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">Autor <span class="field-opt">opcional</span></span>
+            <input id="author" class="mono" placeholder="@cuenta_demo" maxlength="31" spellcheck="false" autocomplete="off" aria-describedby="author-err">
+            <span class="field-error" id="author-err"></span>
+          </label>
+        </div>
+        <label class="field">
+          <span class="field-label">Texto de la publicación <span id="text-count" class="field-count mono">0 / 2200</span></span>
+          <textarea id="post-text" rows="8" maxlength="2200" required aria-describedby="post-text-err"></textarea>
+          <span class="field-error" id="post-text-err"></span>
+        </label>
+        <p id="text-msg" class="form-msg" role="alert"></p>
+        <div class="form-foot">
+          <p class="form-note"><kbd>Ctrl</kbd> <kbd>Enter</kbd> para clasificar</p>
+          <button id="send-text" class="btn btn-primary" type="submit"><span class="btn-label">Clasificar texto</span></button>
+        </div>
+      </form>
+
+      <form id="panel-image" role="tabpanel" aria-labelledby="tab-image" class="intake-panel" hidden novalidate>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+          <span class="drop-empty" id="hint">
+            <svg class="icon icon-lg"><use href="#i-image"/></svg>
+            <span class="drop-title">Arrastra la captura o haz clic para elegirla</span>
+            <span class="drop-sub">PNG, JPG o WEBP · máximo 5 MB</span>
+          </span>
+        </label>
+        <p id="image-msg" class="form-msg" role="alert"></p>
+        <div class="form-foot">
+          <p class="form-note">La imagen no se guarda: solo se conserva el texto extraído. Requiere el servicio de IA.</p>
+          <button id="send-image" class="btn btn-primary" type="submit" disabled><span class="btn-label">Clasificar captura</span></button>
+        </div>
+      </form>
+
+      <form id="panel-batch" role="tabpanel" aria-labelledby="tab-batch" class="intake-panel" hidden novalidate>
+        <label class="drop drop-compact" id="batch-drop">
+          <input type="file" id="batch-file" accept="application/json,.json">
+          <span class="drop-empty" id="batch-hint">
+            <svg class="icon icon-lg"><use href="#i-file"/></svg>
+            <span class="drop-title">Elige un archivo JSON</span>
+            <span class="drop-sub">Lista de publicaciones con <code>external_id</code> y <code>text</code>, o el formato de <code>data/posts_demo.json</code></span>
+          </span>
+          <span class="drop-file" id="batch-name" hidden></span>
+        </label>
+        <p id="batch-summary" class="batch-summary" aria-live="polite"></p>
+        <p id="batch-msg" class="form-msg" role="alert"></p>
+        <div class="form-foot">
+          <p class="form-note">El lote usa solo el motor de reglas: determinista y sin consumir cuota de IA.</p>
+          <button id="send-batch" class="btn btn-primary" type="submit" disabled><span class="btn-label">Clasificar lote</span></button>
+        </div>
+        <ol id="batch-results" class="batch-results" hidden></ol>
+      </form>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------- auditoría -->
+  <section id="view-audit" class="view view-pad view-audit" aria-labelledby="audit-title" hidden>
+    <header class="view-head">
+      <div class="view-title">
+        <h1 id="audit-title">Registro de auditoría</h1>
+        <p class="view-sub">Solo se puede añadir. Cada evento incluye el hash del anterior: alterar uno rompe la cadena.</p>
+      </div>
+      <div class="view-actions">
+        <button id="audit-refresh" class="btn btn-ghost"><svg class="icon"><use href="#i-refresh"/></svg><span>Actualizar</span></button>
+        <button id="verify-audit" class="btn btn-primary"><svg class="icon"><use href="#i-check"/></svg><span class="btn-label">Verificar cadena</span></button>
+      </div>
+    </header>
+
+    <div id="proof" class="proof" data-state="idle" aria-live="polite">
+      <svg class="icon proof-icon"><use href="#i-audit"/></svg>
+      <p id="proof-text" class="proof-text">La cadena aún no se ha verificado en esta sesión.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="audit">
+        <thead>
+          <tr>
+            <th scope="col">#</th><th scope="col">Hora</th><th scope="col">Actor</th><th scope="col">Acción</th>
+            <th scope="col">Objetivo</th><th scope="col">Detalle</th><th scope="col">IP</th><th scope="col">Enlace de hash</th>
+          </tr>
+        </thead>
+        <tbody id="audit-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
