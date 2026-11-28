@@ -13,10 +13,16 @@ desinformación, revisión humana, auditoría y reportes CSV/JSON.
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env        # y completa JWT_SECRET (instrucción dentro del archivo)
-python create_user.py admin1 admin       # pide la contraseña por teclado
-python create_user.py analista1 analyst
-python create_user.py lector1 viewer
 uvicorn app.main:app --reload
+```
+
+Al crearse la BD se crea un usuario predeterminado por rol: `admin`, `analyst` y `viewer`.
+Sus contraseñas se toman de `DEFAULT_ADMIN_PASSWORD`, `DEFAULT_ANALYST_PASSWORD` y
+`DEFAULT_VIEWER_PASSWORD` en `.env`; si están vacías se generan aleatoriamente y se muestran
+una sola vez en la consola. Para crear usuarios adicionales:
+
+```bash
+python create_user.py analista2 analyst   # pide la contraseña por teclado
 ```
 
 Abre http://127.0.0.1:8000. `GEMINI_API_KEY` es opcional: sin ella funciona solo el motor de reglas

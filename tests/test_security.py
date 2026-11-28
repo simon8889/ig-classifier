@@ -122,3 +122,18 @@ def test_12_imagen_invalida(client, analyst):
     r = client.post("/posts/image", headers=analyst,
                     files={"image": ("falso.png", b"esto no es una imagen", "image/png")})
     assert r.status_code == 415
+
+
+# Usuarios predeterminados: uno por rol al crear la BD, sin duplicarse al reiniciar
+def test_usuarios_predeterminados_por_rol(client):
+    from app.db import init_db
+    init_db()
+    conn = get_conn()
+    rows = conn.execute(
+        "SELECT username, role FROM users WHERE username IN ('admin','analyst','viewer')"
+    ).fetchall()
+    conn.close()
+    assert sorted((r["username"], r["role"]) for r in rows) == [
+        ("admin", "admin"), ("analyst", "analyst"), ("viewer", "viewer")]
+    r = client.post("/auth/login", json={"username": "admin", "password": "DefaultAdmin2026!"})
+    assert r.status_code == 200

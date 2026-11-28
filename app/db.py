@@ -1,6 +1,8 @@
 """Base de datos SQLite y registro de auditoría con cadena de hashes (tamper-evident)."""
 import hashlib
+import os
 import re
+import secrets
 import sqlite3
 import threading
 from datetime import datetime, timezone
@@ -76,8 +78,41 @@ def init_db() -> None:
     try:
         conn.executescript(SCHEMA)
         conn.commit()
+        _seed_default_users(conn)
     finally:
         conn.close()
+
+
+def _seed_default_users(conn) -> None:
+    """Si la BD no tiene usuarios, crea uno por rol (usuario = nombre del rol).
+    La contraseña sale de DEFAULT_<ROL>_PASSWORD; si no está definida se genera una
+    aleatoria y se muestra una única vez por consola."""
+    if conn.execute("SELECT 1 FROM users LIMIT 1").fetchone():
+        return
+    from .security import check_password_policy, hash_password  # evita import circular
+
+    generated = []
+    for role in config.DEFAULT_ROLES:
+        password = os.getenv(f"DEFAULT_{role.upper()}_PASSWORD", "")
+        if password:
+            check_password_policy(password)
+        else:
+            password = secrets.token_urlsafe(12) + "9a"
+            generated.append((role, password))
+        conn.execute(
+            "INSERT INTO users (username, password_hash, role, created_at) VALUES (?,?,?,?)",
+            (role, hash_password(password), role, now_iso()),
+        )
+    conn.commit()
+    for role in config.DEFAULT_ROLES:
+        audit(conn, "system", "USER_CREATED", role, f"rol={role} (usuario predeterminado)")
+    if generated:
+        lines = "\n".join(f"  {r:<8} -> {pw}" for r, pw in generated)
+        print(
+            "\n[init_db] Usuarios predeterminados creados (cambia o guarda estas contraseñas, "
+            f"no se volverán a mostrar):\n{lines}\n",
+            flush=True,
+        )
 
 
 def get_db():

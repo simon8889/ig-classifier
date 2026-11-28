@@ -32,6 +32,9 @@ GEMINI_FALLBACK_MODELS = [
 ]
 DEBUG = os.getenv("DEBUG", "false").lower() == "true"
 
+# Roles del sistema: al crear la BD se crea un usuario predeterminado por cada uno.
+DEFAULT_ROLES = ("viewer", "analyst", "admin")
+
 # El LLM se usa solo si hay API key y no se desactiva explícitamente.
 USE_LLM = os.getenv("USE_LLM", "true").lower() != "false" and bool(GEMINI_API_KEY)
 

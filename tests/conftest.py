@@ -9,6 +9,9 @@ os.environ["DB_PATH"] = str(Path(tempfile.mkdtemp()) / "test.db")
 os.environ["USE_LLM"] = "false"
 os.environ["LOGIN_RATE_PER_MIN"] = "1000"
 os.environ["API_RATE_PER_MIN"] = "1000"
+os.environ["DEFAULT_ADMIN_PASSWORD"] = "DefaultAdmin2026!"
+os.environ["DEFAULT_ANALYST_PASSWORD"] = "DefaultAnalyst2026!"
+os.environ.pop("DEFAULT_VIEWER_PASSWORD", None)  # se genera aleatoria
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pytest
